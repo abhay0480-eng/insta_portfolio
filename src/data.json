@@ -139,6 +139,14 @@
       "drive": "https://drive.google.com/file/d/1zL33pEkPU5scntb5xD3BTcOyZcd4Wk9H/view?usp=sharing",
       "color": "#e3f2fd",
       "accent": "#1565c0"
+    },
+    {
+      "title": "Microfrontends",
+      "desc": "Module Federation, independent deployments, routing and shared state patterns for scalable frontend architecture.",
+      "tag": "Architecture",
+      "drive": "https://drive.google.com/file/d/1O_woRgzTiGTiBkwOrGin_aQ-GDPd9Plp/view?usp=sharing",
+      "color": "#f3e8ff",
+      "accent": "#6b21a8"
     }
   ],
   "contactTypes": [
