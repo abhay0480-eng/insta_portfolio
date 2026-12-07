@@ -308,7 +308,7 @@ function Hero() {
           </div>
           <dl className="hero-facts enter" style={{ '--d': 5 }}>
             <div><dt>Companies</dt><dd>{work.length}</dd></div>
-            <div><dt>Free PDF notes</dt><dd>{notes.length}</dd></div>
+            <div><dt>Free PDF notes</dt><dd><a className="hero-fact-link" href="#notes">{notes.length} <Arrow dir="down" /></a></dd></div>
             <div><dt>Focus</dt><dd>React · TS · AI</dd></div>
           </dl>
         </div>
@@ -470,38 +470,90 @@ function Statement() {
   );
 }
 
+function SearchIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
+      <path d="M20 20l-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+const NOTE_TAGS = ['All', ...new Set(notes.map(n => n.tag))];
+
 function Notes() {
   const [active, setActive] = useState(null);
+  const [query, setQuery] = useState('');
+  const [tag, setTag] = useState('All');
+  const q = query.trim().toLowerCase();
+  const filtered = notes.filter(n =>
+    (tag === 'All' || n.tag === tag) &&
+    (!q || `${n.title} ${n.tag} ${n.desc}`.toLowerCase().includes(q))
+  );
+  const reset = () => { setQuery(''); setTag('All'); };
+
   return (
     <section id="notes" className="section">
       <div className="wrap">
         <SectionHead index="04" label="Free resources" title={<>Interview <em>notes.</em></>}>
           <p>Handmade PDF notes from real interview prep. Read them right here, nothing to download.</p>
         </SectionHead>
-        <div className="notes">
-          {notes.map(n => (
-            <button
-              key={n.title}
-              type="button"
-              className="note"
-              style={{ '--tint': n.color, '--accent-note': n.accent }}
-              onClick={() => setActive(n)}
-              aria-label={`Read ${n.title} notes (PDF)`}
-            >
-              <span className="note-sheet" aria-hidden="true">
-                <span className="note-sheet-tag">PDF</span>
-                <span className="note-sheet-title">{n.title}</span>
-                <span className="note-sheet-lines"><i /><i /><i /><i /></span>
-              </span>
-              <span className="note-meta">
-                <span className="eyebrow" style={{ color: n.accent }}>{n.tag}</span>
-                <strong>{n.title}</strong>
-                <span className="note-desc"><HighlightText text={n.desc} /></span>
-                <span className="note-cta">Read notes <Arrow dir="right" /></span>
-              </span>
-            </button>
-          ))}
+        <div className="notes-tools">
+          <label className="notes-search">
+            <SearchIcon />
+            <span className="sr-only">Search PDF notes</span>
+            <input
+              type="search"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              onKeyDown={e => { if (e.key === 'Escape') setQuery(''); }}
+              placeholder="Search notes: React, CLS, a11y…"
+              autoComplete="off"
+              enterKeyHint="search"
+            />
+          </label>
+          <div className="notes-tags" role="group" aria-label="Filter notes by topic">
+            {NOTE_TAGS.map(t => (
+              <button key={t} type="button" className={`notes-tag${tag === t ? ' is-active' : ''}`} aria-pressed={tag === t} onClick={() => setTag(t)}>
+                {t}
+              </button>
+            ))}
+          </div>
         </div>
+        <p className="notes-count" aria-live="polite">
+          {filtered.length === notes.length ? `${notes.length} PDFs` : `${filtered.length} of ${notes.length} PDFs`}
+        </p>
+        {filtered.length > 0 ? (
+          <div className="notes">
+            {filtered.map(n => (
+              <button
+                key={n.title}
+                type="button"
+                className="note"
+                style={{ '--tint': n.color, '--accent-note': n.accent }}
+                onClick={() => setActive(n)}
+                aria-label={`Read ${n.title} notes (PDF)`}
+              >
+                <span className="note-sheet" aria-hidden="true">
+                  <span className="note-sheet-tag">PDF</span>
+                  <span className="note-sheet-title">{n.title}</span>
+                  <span className="note-sheet-lines"><i /><i /><i /><i /></span>
+                </span>
+                <span className="note-meta">
+                  <span className="eyebrow" style={{ color: n.accent }}>{n.tag}</span>
+                  <strong>{n.title}</strong>
+                  <span className="note-desc"><HighlightText text={n.desc} /></span>
+                  <span className="note-cta">Read notes <Arrow dir="right" /></span>
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="notes-empty">
+            <p>No notes match “{query.trim() || tag}” yet.</p>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={reset}>Clear search</button>
+          </div>
+        )}
         <p className="notes-foot">
           New topics drop regularly. Follow{' '}
           <a href={meta.instagram} target="_blank" rel="noopener noreferrer">@abhaycodess</a> on Instagram to catch them first.
@@ -509,6 +561,29 @@ function Notes() {
       </div>
       {active && <PdfViewerModal note={active} onClose={() => setActive(null)} />}
     </section>
+  );
+}
+
+/* Mobile-only floating CTA: visible on load, hides once notes or contact are on screen */
+function NotesFab() {
+  const [show, setShow] = useState(true);
+  useEffect(() => {
+    const targets = ['notes', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
+    if (!targets.length || !('IntersectionObserver' in window)) return;
+    const inView = new Set();
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => (e.isIntersecting ? inView.add(e.target.id) : inView.delete(e.target.id)));
+      setShow(inView.size === 0);
+    }, { threshold: 0 });
+    targets.forEach(t => io.observe(t));
+    return () => io.disconnect();
+  }, []);
+  return (
+    <a className={`notes-fab${show ? ' is-visible' : ''}`} href="#notes" aria-hidden={!show} tabIndex={show ? 0 : -1}>
+      <span className="notes-fab-badge" aria-hidden="true">PDF</span>
+      Free interview notes
+      <span className="notes-fab-count">{notes.length}</span>
+    </a>
   );
 }
 
@@ -620,6 +695,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <NotesFab />
     </>
   );
 }
