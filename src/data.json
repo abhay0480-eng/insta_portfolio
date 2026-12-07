@@ -171,6 +171,14 @@
       "drive": "https://drive.google.com/file/d/1HI88EuUrfoUV8n0beNz6sM5zl7soSVYv/view?usp=sharing",
       "color": "#fce7f3",
       "accent": "#be185d"
+    },
+    {
+      "title": "PWA (Part 1)",
+      "desc": "Progressive Web Apps fundamentals, Web App Manifest, Service Workers, installability and offline caching.",
+      "tag": "PWA",
+      "drive": "https://drive.google.com/file/d/1OSzQJSgMUHak7tKGkRgBjCMqj_XyL-7d/view?usp=sharing",
+      "color": "#ccfbf1",
+      "accent": "#0f766e"
     }
   ],
   "contactTypes": [
