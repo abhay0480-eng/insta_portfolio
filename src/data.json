@@ -147,6 +147,30 @@
       "drive": "https://drive.google.com/file/d/1O_woRgzTiGTiBkwOrGin_aQ-GDPd9Plp/view?usp=sharing",
       "color": "#f3e8ff",
       "accent": "#6b21a8"
+    },
+    {
+      "title": "Web Accessibility (Part 1)",
+      "desc": "Semantic HTML, accessibility tree, native buttons vs divs, heading levels, landmarks, skip links and a11y testing.",
+      "tag": "Accessibility",
+      "drive": "https://drive.google.com/file/d/YOUR_WEB_ACCESSIBILITY_PART_1_FILE_ID/view?usp=sharing",
+      "color": "#fef3c7",
+      "accent": "#b45309"
+    },
+    {
+      "title": "Web Accessibility (Part 2)",
+      "desc": "ARIA roles and attributes, keyboard navigation, focus management and accessible interactive patterns for interviews.",
+      "tag": "Accessibility",
+      "drive": "https://drive.google.com/file/d/1MRe0ggAfsR2A9NVERhErnuYn8_9AF1YI/view?usp=sharing",
+      "color": "#ffedd5",
+      "accent": "#c2410c"
+    },
+    {
+      "title": "Web Accessibility (Part 3)",
+      "desc": "Accessible modals and dialogs, live regions, WCAG contrast, forms and real-world React a11y patterns.",
+      "tag": "Accessibility",
+      "drive": "https://drive.google.com/file/d/1HI88EuUrfoUV8n0beNz6sM5zl7soSVYv/view?usp=sharing",
+      "color": "#fce7f3",
+      "accent": "#be185d"
     }
   ],
   "contactTypes": [
