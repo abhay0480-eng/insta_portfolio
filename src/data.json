@@ -179,6 +179,22 @@
       "drive": "https://drive.google.com/file/d/1OSzQJSgMUHak7tKGkRgBjCMqj_XyL-7d/view?usp=sharing",
       "color": "#ccfbf1",
       "accent": "#0f766e"
+    },
+    {
+      "title": "PWA (Part 2)",
+      "desc": "Service Worker lifecycle, caching strategies, Background Sync, push notifications and Workbox best practices.",
+      "tag": "PWA",
+      "drive": "https://drive.google.com/file/d/1ibUyM-sq8xu89lVHJ3PgRRUiPHdSOQSg/view?usp=sharing",
+      "color": "#e0f2fe",
+      "accent": "#0369a1"
+    },
+    {
+      "title": "PWA (Part 3)",
+      "desc": "IndexedDB offline storage, app shell architecture, Service Worker update flow and production PWA debugging.",
+      "tag": "PWA",
+      "drive": "https://drive.google.com/file/d/1tcoKu8gjPXqp1TW4bArGvSfXrib_5C0c/view?usp=sharing",
+      "color": "#ede9fe",
+      "accent": "#5b21b6"
     }
   ],
   "contactTypes": [
