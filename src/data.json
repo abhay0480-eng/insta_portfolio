@@ -195,6 +195,22 @@
       "drive": "https://drive.google.com/file/d/1tcoKu8gjPXqp1TW4bArGvSfXrib_5C0c/view?usp=sharing",
       "color": "#ede9fe",
       "accent": "#5b21b6"
+    },
+    {
+      "title": "Dashboard Optimization (Part 1)",
+      "desc": "Rendering bottlenecks, list virtualization, code splitting and memoization strategies for data-heavy React dashboards.",
+      "tag": "Performance",
+      "drive": "https://drive.google.com/file/d/19iqisANNk-9Y_sDgmo0Q5Rizdea3k-vf/view?usp=sharing",
+      "color": "#fef9c3",
+      "accent": "#a16207"
+    },
+    {
+      "title": "Dashboard Optimization (Part 2)",
+      "desc": "API caching, debouncing, Web Workers, chart rendering and bundle optimization for production dashboards.",
+      "tag": "Performance",
+      "drive": "https://drive.google.com/file/d/1lYlbQMSj19VfWBcAqC0TM5IIwF2dA6MU/view?usp=sharing",
+      "color": "#dcfce7",
+      "accent": "#15803d"
     }
   ],
   "contactTypes": [
